@@ -1,0 +1,61 @@
+{
+  "service": "phone-message-filter",
+  "version": "1.1.0",
+  "previous_version": "v1.0.0",
+  "build_time": "2026-12-28 19:40:25",
+  "data_version": "dv-1.0.0",
+  "model_version": "m-1.0.0",
+  "eval_version": "eval-1.0.0",
+  "model_sha256": "2ec844b10e703884d52b2802a101fee1a843bbe9006887a7ff94b6be055a429c",
+  "bundle": {
+    "file": "index.html",
+    "size_bytes": 421677,
+    "sha256": "f5aaf1eeea15d072a7dfe4bb28bf469a73641ad6f26559149a8492b35bbd4f03"
+  },
+  "pwa": {
+    "manifest": "manifest.webmanifest",
+    "service_worker": "sw.js",
+    "icons": [
+      "icons/icon-192.png",
+      "icons/icon-512.png",
+      "icons/apple-touch-icon.png"
+    ],
+    "installable": "需要 https 或 localhost 才能注册 Service Worker 并安装到主屏幕；局域网 http 下可作为网页快捷方式添加到桌面"
+  },
+  "runtime": {
+    "type": "纯静态网站（HTML+JS+PWA）",
+    "server": "任意静态服务器 / nginx:1.27-alpine",
+    "port": 80
+  },
+  "features": [
+    "大学生学习模式：学习通/教务/老师/图书馆等学业消息优先放行，抖音/游戏/追剧/微博等娱乐内容与营销推送静默折叠",
+    "严格模式：营销/内容/娱乐直接拦截，折叠区也拦截，阈值预设 0.35",
+    "个性化屏蔽方案：自定义屏蔽词 / 放行词 / 屏蔽 App 或发送者；可选“营销内容直接拦截”“学习模式娱乐直接拦截”；保存在浏览器 localStorage",
+    "移动端适配：390px 宽度单列响应式；PWA（manifest + service worker + 图标），可添加到手机主屏幕"
+  ],
+  "config": {
+    "threshold_default": 0.5,
+    "fold_threshold_ratio": 0.65,
+    "whitelist": "验证码/银行/快递/学校/教务/学习/外卖白名单强制放行",
+    "risk_rules": "私域引流/违法服务/钓鱼链接/个性化屏蔽词强制拦截"
+  },
+  "rollback": {
+    "previous_version": "v1.0.0",
+    "how": "保留 deploy/v1.0.0 与 v1.1.0 两个版本目录；回滚时把 Dockerfile 的 COPY 指回 v1.0.0（或切换镜像标签 phone-filter:1.0.0）并重建/重启；两个版本目录内均带 release.json 校验和"
+  },
+  "monitoring": {
+    "metrics": [
+      "拦截数",
+      "折叠数",
+      "放行数",
+      "用户反馈“误拦”数",
+      "用户反馈“漏拦”数",
+      "阈值分布",
+      "模式使用分布（标准/学习/严格）"
+    ],
+    "iteration_loop": "用户反馈/模式使用数据 → 新数据版本 → 重新训练 → 评测报告 → 导出模型 → 部署新版本（可回滚）",
+    "status": "演示版提供用户反馈按钮与拦截/折叠/放行统计（本地计数）；生产环境应上报后端"
+  },
+  "variant": "public-pages",
+  "variant_note": "公开托管展示版（GitHub Pages）：对演示样例与数据集错例中的违法/低俗文案做了合规化替换，模型、规则与全部功能保持不变。"
+}
