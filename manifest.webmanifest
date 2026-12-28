@@ -1,0 +1,33 @@
+{
+  "name": "AI 消息过滤器 · 大学生学习模式",
+  "short_name": "消息过滤器",
+  "description": "大学生手机消息智能分类与过滤：学习模式、个性化屏蔽方案、离线可用",
+  "lang": "zh-CN",
+  "id": "./index.html",
+  "start_url": "./index.html?mode=study",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6fb",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
